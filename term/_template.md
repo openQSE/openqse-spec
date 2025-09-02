@@ -8,8 +8,8 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 ## Related terms
 
-- **[Word](word.md)** is an example of a different kind of term.
-- **[List](list.md)** is an example of a structured group of terms.
+- **[Example](example.md)** a concise description of the term differs
+- **[List](list.md)** is an example of a structured group of terms
 
 ---
 
