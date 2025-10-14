@@ -2,13 +2,13 @@
 
 ## Acronyms
 
-| Acronym | Meaning                    |
-|---------|--------------------------  |
-| **User**     | User script requesting resources. E.g., SLURM sbatch script |
-| **RMS**     | Resource Management System <br/> E.g., SLURM, PBS |
-| **HybApp** | Hybrid Application intermingles CPU,GPU and QPU instructions |
-| **MiddleWare** | Quantum/HPC software stack |
-| **QCRes**    | Quantum Computing Resource|
+| Acronym        | Meaning                                                      |
+| -------------- | ------------------------------------------------------------ |
+| **User**       | User script requesting resources. E.g., SLURM sbatch script  |
+| **RMS**        | Resource Management System <br/> E.g., SLURM, PBS            |
+| **HybApp**     | Hybrid Application intermingles CPU,GPU and QPU instructions |
+| **MiddleWare** | Quantum/HPC software stack                                   |
+| **QCRes**      | Quantum Computing Resource                                   |
 
 ## Quantum Computing Resource Interaction
 
@@ -36,10 +36,10 @@ computing resource needs to expose.
 
 sequenceDiagram
 	participant User
-	participant RMS
-	participant HybApp
+	participant RMS as Resource Management<br/>System (RMS)
+	participant HybApp as Hybrid<br />Application (HybApp)
 	participant MiddleWare
-	participant QCRes
+	participant QCRes as Quantum Computing<br />Resource (QCRes)
 
 
 	User->>RMS: Reserve Quantum Computing Resources (QCR)
@@ -84,7 +84,3 @@ sequenceDiagram
 	QCRes->>RMS: Resource released
 	end
 ```
-
-
-
-
