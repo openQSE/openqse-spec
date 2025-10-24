@@ -8,4 +8,4 @@ _Note: a workflow that does not involve a quantum resource is certainly possible
 
 ## Examples
 
-Workflows can be defined in a variety of ways and can take many forms--they can be as loosely represented as an imperative script in a Python script/notebook, or as strictly defined as a distributed flow in a directed graph representation using a framework like Airflow or Prefect.
+Workflows can be defined in a variety of ways and can take many forms--they can be as loosely represented as an imperative script (e.g., Python script or Jupyter notebook), or as strictly defined as a distributed flow in a directed graph representation (e.g., Airflow or Prefect).
