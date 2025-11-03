@@ -27,6 +27,17 @@ flowchart TD
     G --> E
 ```
 
+## Voting Eligibility and Rules
+
+### Voting Eligibility
+Organizations gain voting eligibility by attending at least 50% of the meetings in the past two months.
+
+### Voting Rules
+- Voting is conducted via an online form
+- Each institution receives one vote
+- A vote requires 60% approval to pass
+- Items are reviewed during the weekly meeting before voting
+
 ## Suggested Improvement
 
 **Help Wanted**
