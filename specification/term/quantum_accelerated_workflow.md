@@ -1,6 +1,6 @@
 # Workflow
 
-A (quantum) workflow is a set of processing steps to be executed on a set of compute resources to produce a result. [quantum](quantum_resource.md) and [classical resources](classical_resource.md) to produce a result.
+A (quantum) workflow is a set of processing steps to be executed on a set of compute resources to produce a result. [quantum](quantum_computing_resource.md) and [classical resources](classical_computing_resource.md) to produce a result.
 
 ---
 

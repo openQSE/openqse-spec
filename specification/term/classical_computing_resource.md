@@ -1,6 +1,6 @@
-# Classical resource
+# Classical computing resource
 
-A **classical resource** is a processing node that is used for execution of classical tasks within a [workflow](workflow.md). 
+A **classical resource** is a processing node that is used for execution of classical tasks within a [quantum accelerated workflow](quantum_accelerated_workflow.md). 
 
 ---
 
