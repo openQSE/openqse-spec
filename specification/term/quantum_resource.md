@@ -1,6 +1,6 @@
 # Quantum Computing Resource
 
-A **quantum resource** is a processing node that accepts a [coherent program](coherent_program.md), executes it, and returns the resultant qubit output after execution. It _may be_ physical hardware, but could alternately be an _emulation_ of [QPU hardware](qpu-hardware.md) or a mathematical [simulation](simulator.md).
+A **quantum resource** is a processing node that accepts a [quantum program](quantum_program.md), executes it, and returns the resultant qubit output after execution. It _may be_ physical hardware, but could alternately be an _emulation_ of [QPU hardware](qpu-hardware.md) or a mathematical [simulation](simulator.md).
 
 Quantum resources may include necessary classical processing capabilities to support their own execution needs, but are not expected to support additional classical pre- or post-processing steps directly.
 
