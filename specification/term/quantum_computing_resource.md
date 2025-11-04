@@ -12,6 +12,6 @@ A **quantum resource** is a processing node that accepts a [quantum task](quantu
 * **Tightly integrated classical compute**: unlike standard HPC nodes, this classical compute exists primarily to support the quantum workload — for example, real-time quantum error correction, fast feedback loops in variational algorithms (VQE/QAOA), or pulse-level control and calibration.
 * **Hardware cohesion**: the integration ensures low-latency communication between QPU and classical controllers, critical for tasks where frequent interaction is required.
 * **Resource sizing**: the exact computational power of the classical component depends on the application and hardware requirements, but it must be sufficient to handle feedback, optimization, or preprocessing that cannot be efficiently offloaded to a remote HPC.
-* **Use cases**: executing quantum circuits with tight feedback loops, real-time quantum error correction, adaptive hybrid algorithms, and other workflows where the required classical processing must occur on-site with the QPU, because returning data to an external HPC node would introduce unacceptable latency or disrupt synchronous execution.
+* **Use cases**: executing quantum tasks with tight feedback loops, real-time quantum error correction, adaptive hybrid algorithms, and other workflows where the required classical processing must occur on-site with the QPU, because returning data to an external HPC node would introduce unacceptable latency or disrupt synchronous execution.
 
 
