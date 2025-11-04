@@ -6,4 +6,4 @@ A quantum task describes a sequence of operations, packaged for execution on one
 
 ### Key characteristics:
 
-* Quantum tasks are typically one step in a larger [quantum accelerated workflow](quantum_accelerated_workflow.md).
+* Quantum tasks are typically one step in a larger [quantum-accelerated workflow](quantum_accelerated_workflow.md).
