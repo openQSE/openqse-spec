@@ -2,7 +2,7 @@
 
 A (quantum) workflow is a set of processing steps to be executed on a set of compute resources to produce a result. [quantum](quantum_resource.md) and [classical resources](classical_resource.md) to produce a result.
 
-_Note: a workflow that does not involve a quantum resource is certainly possible--but also out of scope for OpenQSE's purposes._
+_Note: A workflow that does not involve a quantum resource is certainly possible, but out scope for OpenQSE's purposes. We therefore think that within the Bounded Context of OpenQSE, just "workflow" suffices in most cases, and recommend "quantum-accelerated workflow" when disambiguation is necessary _```
 
 ---
 
