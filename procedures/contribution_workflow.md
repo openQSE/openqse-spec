@@ -32,10 +32,13 @@ flowchart TD
 ### Voting Eligibility
 Organizations gain voting eligibility by attending at least 50% of the meetings in the past two months.
 
+### Quorum
+Quorum is determined at the end of each meeting based on attendance. If sufficient quorum is not present, votes cannot be conducted and must be deferred to a future meeting.
+
 ### Voting Rules
 - Voting is conducted via an online form
 - Each institution receives one vote
-- A vote requires 60% approval to pass
+- A vote requires 60% "yes" votes to pass
 - Items are reviewed during the weekly meeting before voting
 
 ## Suggested Improvement
