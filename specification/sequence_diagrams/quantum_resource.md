@@ -43,19 +43,19 @@ sequenceDiagram
 
 
 	User->>RMS: Reserve Quantum Computing Resources (QCR)
-	rect rgb(100, 255, 100)
+	rect rgb(0, 158, 115)
 	RMS->>+QCRes: Query device information<br>QDMI_device_session_query_device_property()<br>QRMI:metadata()
 	QCRes->>-RMS: Device information
 	end
-	rect rgb(100, 255, 100)
+	rect rgb(0, 158, 115)
 	RMS->>+QCRes: Estimate resource for quantum workload
 	QCRes->>-RMS: Resource estimate
 	end
-	rect rgb(100, 255, 100)
+	rect rgb(0, 158, 115)
 	RMS->>QCRes: Is accessible?<br>QRMI:is_accessible()
 	QCRes->>RMS: True
 	end
-	rect rgb(100, 255, 100)
+	rect rgb(0, 158, 115)
 	RMS->>QCRes: Acquire resource<br>QDMI_device_session_alloc()<br>QRMI:acquire()
 	QCRes->>RMS: Resource acquired
 	end
@@ -63,23 +63,23 @@ sequenceDiagram
 	HybApp->>HybApp: Classical computation
 	HybApp->>MiddleWare: Submit quantum program
 	MiddleWare->>MiddleWare: Preprocess quantum task
-	rect rgb(100, 255, 255)
+	rect rgb(0, 114, 178)
 	MiddleWare->>QCRes: Submit quantum program in canonical format<br>QDMI_device_job_submit()<br>QRMI:task_start()
 	QCRes->>MiddleWare: quantum program ID (QPID)
 	end
-	rect rgb(100, 255, 255)
+	rect rgb(0, 114, 178)
 	MiddleWare->>QCRes: Check quantum program status given QPID<br>QDMI_device_job_check()<br>QRMI:task_status()
 	QCRes->>MiddleWare: Quantum program status
 	end
-	rect rgb(100, 255, 255)
+	rect rgb(0, 114, 178)
 	QCRes->>MiddleWare: Notification complete with results
 	end
 	HybApp->>MiddleWare: End task
-	rect rgb(100, 255, 255)
+	rect rgb(0, 114, 178)
 	MiddleWare->>QCRes: end task given QPID<br>QDMI_device_job_cancel()<br>QRMI:task_stop()
 	QCRes->>MiddleWare: Task ended. Results are provided
 	end
-	rect rgb(100, 255, 100)
+	rect rgb(0, 158, 115)
 	RMS->>QCRes: Release resource<br>QDMI_device_session_free()<br>QRMI:release()
 	QCRes->>RMS: Resource released
 	end
