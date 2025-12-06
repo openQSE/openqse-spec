@@ -13,6 +13,167 @@ that characterize how HPC resources interact with quantum computing
 resources (QCRs). The software entities the openQSE specifies will need to
 work seamlessly across these use cases.
 
+### Workflow Perspectives
+
+#### Identity Management and Security
+
+```mermaid
+flowchart LR
+    subgraph IdentityProviders["Identity Providers"]
+        trusted_IDP["DOE IDP Authority"]
+        site_internal_IDP["Site-Internal IDP"]
+        subgraph PublicIDP["Public Identiy Providers"]
+            globus["Globus"]
+            google["Google"]
+        end
+        subgraph DOEIDP["DOE Identiy Providers"]
+            sfapi["Superfacility API"]
+            amSC["American Science Cloud"]
+        end
+    end
+
+    subgraph DOEDataCenter["DOE Data Center"]
+        doe_data_center_gateway["Gateway"]
+        doe_qc_resource["DOE QC Resource"]
+    end
+
+    subgraph ExternalDataCenter["External Data Center"]
+        external_data_center_gateway["Gateway"]
+        external_qc_resource["External QC Resource"]
+    end
+
+    %% Security (internal) Relationships
+    trusted_IDP       -->|Vets/Approves| globus
+    trusted_IDP       -->|Vets/Approves| google
+    trusted_IDP       -->|Delegates Membership| sfapi
+    trusted_IDP       -->|Delegates Membership| amSC
+    site_internal_IDP -->|Authenticates| sfapi
+    site_internal_IDP -->|Authenticates| amSC
+
+    %% 
+    PublicIDP         -->|Provides Public Credentials| doe_data_center_gateway
+    DOEIDP            -->|Provides Public Credentials| doe_data_center_gateway
+    PublicIDP         -->|Provides Public Credentials| external_data_center_gateway
+    DOEIDP            -->|Provides Public Credentials| external_data_center_gateway
+    site_internal_IDP -->|Provides Internal Credentials| doe_data_center_gateway
+
+    %% 
+    doe_data_center_gateway      -->|Executes Workload| doe_qc_resource
+    external_data_center_gateway -->|Executes Workload| external_qc_resource
+
+    %% linkStyle <index> stroke:<color>,stroke-width:<width>
+    linkStyle 0  stroke:#ff0000,stroke-width:2px;
+    linkStyle 1  stroke:#ff0000,stroke-width:2px;
+    linkStyle 2  stroke:#00aa00,stroke-width:2px;
+    linkStyle 3  stroke:#00aa00,stroke-width:2px;
+    linkStyle 4  stroke:#00aa00,stroke-width:2px;
+    linkStyle 5  stroke:#00aa00,stroke-width:2px;
+    linkStyle 6  stroke:#0000aa,stroke-width:2px;
+    linkStyle 7  stroke:#0000aa,stroke-width:2px;
+    linkStyle 8  stroke:#0000aa,stroke-width:2px;
+    linkStyle 9  stroke:#0000aa,stroke-width:2px;
+    linkStyle 10 stroke:#775500,stroke-width:2px;
+
+    %% Define the style for the subgraph box
+    classDef hybrid fill:#f0f9ff,stroke:#0077b6,stroke-width:2px,font-weight:bold;
+    classDef enclosure fill:#91f9ff,stroke:#000000,stroke-width:2px,font-weight:bold;
+
+    %% Apply that style to the subgraph
+    class IdentityProviders hybrid;
+    class PublicIDP enclosure;
+    class DOEIDP enclosure;
+```
+
+#### Resource Management and Policy
+
+```mermaid
+flowchart LR
+
+    subgraph QuantumResource["Quantum Resource"]
+        qc_ondemand["On-demand Quantum"]
+        qc_long_independent["Long-running, independent"]
+        qc_hybrid_classical["Hybrid quantum/classical"]
+    end
+
+    subgraph TraditionalHPC["Classical HPC Resource"]
+        reservation["Reservation"]
+        batch["Batch Queue"]
+        preemtible_queue["Preemptible HPC Queue"]
+        realtime["Real-time / High-availability Queue"]
+    end
+
+    subgraph CloudHPC["Cloud-Like Data Center"]
+        gateways["Service Gateways"]
+        monitoring["Monitoring"]
+    end
+
+
+    batch        --> |Job Executes Quantum Kernel| qc_ondemand
+    reservation <--> |Concurrent Classical + Quantum Kernels| qc_hybrid_classical
+    qc_long_independent --> |Quantum pull in classical resource| preemtible_queue
+    qc_long_independent --> |Quantum pull in classical resource| realtime
+
+    QuantumResource <--> |Monitoring/Accounting| monitoring
+    QuantumResource <--> |Proxy| gateways
+    TraditionalHPC  <--> |Proxy| gateways
+```
+
+
+#### Workflow Management and Resource Coupling
+
+```mermaid
+flowchart LR
+
+    subgraph QuantumResource["Quantum Resource"]
+        qc_gateway["QC Gateway"]
+        qc_resouce["QC Resouce"]
+
+        qc_gateway <-->|Real-time Control| qc_resouce
+    end
+
+    subgraph ClassicalCompute["Classical HPC Resource"]
+        subgraph WorkflowNode["Workflow Node"]
+            workflow_manager["Workflow Orchstrator"]
+            resource_manager["Resource Manager"]
+            xaas["X as a Service"]
+        end
+        subgraph ComputeNode["Compute Node"]
+            job
+            worker
+            results
+        end
+
+        workflow_manager --> |task| resource_manager
+        resource_manager --> |queue| job
+        job --> |writes| results
+        results --> |retrieves| workflow_manager
+        workflow_manager --> |manages| xaas
+        xaas <--> |pool| worker
+    end
+
+    subgraph Border["Data Center Border"]
+        dmz["Science DMZ"]
+        firewall["Firewall"]
+    end
+
+    
+
+
+    %% linkStyle <index> stroke:<color>,stroke-width:<width>
+    linkStyle 0  stroke:#ff0000,stroke-width:2px;
+    linkStyle 1  stroke:#00aa00,stroke-width:2px;
+    linkStyle 2  stroke:#00aa00,stroke-width:2px;
+    linkStyle 3  stroke:#00aa00,stroke-width:2px;
+    linkStyle 4  stroke:#00aa00,stroke-width:2px;
+    %% linkStyle 5  stroke:#0000aa,stroke-width:2px;
+    %% linkStyle 6  stroke:#0000aa,stroke-width:2px;
+    %% linkStyle 7  stroke:#0000aa,stroke-width:2px;
+    %% linkStyle 8  stroke:#0000aa,stroke-width:2px;
+    %% linkStyle 9  stroke:#0000aa,stroke-width:2px;
+```
+
+### Example Use Cases
+
 ```mermaid
 flowchart LR
     subgraph DataCenter["Data Center"]
