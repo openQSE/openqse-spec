@@ -19,7 +19,7 @@ highlighting:
 timeline
     title Timeline (Draft)
 
-    Phase 1 <br>(📅 February 2026)
+    Phase 1 <br>(📅 March 2026)
         : 🔜 Review current architecture designs
         : 🔜 Identify use-cases
         : 🎯 Document use-cases
@@ -29,9 +29,9 @@ timeline
         : ⏳ Come to a consensus on unified architecture design
         : ⏳ Document most common terms
         : 🎯 openQSE Architecture v0.1 completed<br>Use-cases+<br>terms+<br>architecture<br> (ISC June, 2026)
+        : Identify team for reference implementation
 
     Phase 3 <br>(📅 November 2026)
-        : Identify team for reference implementation
         : Reference Implementation
         : Iterative review of reference implementation
         : 🎯 Reference implementation v0.1 completed (SC November 2026)
