@@ -43,8 +43,7 @@ flowchart LR
     end
 
     %% Security (internal) Relationships
-    trusted_IDP       -->|Vets/Approves| globus
-    trusted_IDP       -->|Vets/Approves| google
+    trusted_IDP       -->|Vets/Approves| PublicIDP
     trusted_IDP       -->|Delegates Membership| sfapi
     trusted_IDP       -->|Delegates Membership| amSC
     site_internal_IDP -->|Authenticates| sfapi
@@ -63,25 +62,27 @@ flowchart LR
 
     %% linkStyle <index> stroke:<color>,stroke-width:<width>
     linkStyle 0  stroke:#ff0000,stroke-width:2px;
-    linkStyle 1  stroke:#ff0000,stroke-width:2px;
+    linkStyle 1  stroke:#00aa00,stroke-width:2px;
     linkStyle 2  stroke:#00aa00,stroke-width:2px;
     linkStyle 3  stroke:#00aa00,stroke-width:2px;
     linkStyle 4  stroke:#00aa00,stroke-width:2px;
-    linkStyle 5  stroke:#00aa00,stroke-width:2px;
+    linkStyle 5  stroke:#0000aa,stroke-width:2px;
     linkStyle 6  stroke:#0000aa,stroke-width:2px;
     linkStyle 7  stroke:#0000aa,stroke-width:2px;
     linkStyle 8  stroke:#0000aa,stroke-width:2px;
-    linkStyle 9  stroke:#0000aa,stroke-width:2px;
-    linkStyle 10 stroke:#775500,stroke-width:2px;
+    linkStyle 9  stroke:#775500,stroke-width:2px;
 
     %% Define the style for the subgraph box
     classDef hybrid fill:#f0f9ff,stroke:#0077b6,stroke-width:2px,font-weight:bold;
-    classDef enclosure fill:#91f9ff,stroke:#000000,stroke-width:2px,font-weight:bold;
+    classDef enclosure fill:#afd7f2,stroke:#000000,stroke-width:2px,font-weight:bold;
+    classDef compute fill:#96ce8a,stroke:#284322,stroke-width:2px,font-weight:bold;
 
     %% Apply that style to the subgraph
     class IdentityProviders hybrid;
     class PublicIDP enclosure;
     class DOEIDP enclosure;
+    class DOEDataCenter compute;
+    class ExternalDataCenter compute;
 ```
 
 #### Resource Management and Policy
@@ -107,15 +108,34 @@ flowchart LR
         monitoring["Monitoring"]
     end
 
-
     batch        --> |Job Executes Quantum Kernel| qc_ondemand
+    linkStyle 0  stroke:#0000aa,stroke-width:2px;
+
     reservation <--> |Concurrent Classical + Quantum Kernels| qc_hybrid_classical
+    linkStyle 1  stroke:#ff0000,stroke-width:2px;
+
     qc_long_independent --> |Quantum pull in classical resource| preemtible_queue
+    linkStyle 2  stroke:#00aa00,stroke-width:2px;
+
     qc_long_independent --> |Quantum pull in classical resource| realtime
+    linkStyle 3  stroke:#00aa00,stroke-width:2px;
 
     QuantumResource <--> |Monitoring/Accounting| monitoring
+    linkStyle 4  stroke:#775500,stroke-width:2px;
+
     QuantumResource <--> |Proxy| gateways
+    linkStyle 5  stroke:#775500,stroke-width:4px;
+
     TraditionalHPC  <--> |Proxy| gateways
+    linkStyle 6  stroke:#775500,stroke-width:4px;
+
+    classDef quantum fill:#b97aff,stroke:#6022a6,stroke-width:2px,font-weight:bold;
+    classDef cloud fill:#fefc92,stroke:#898848,stroke-width:2px,font-weight:bold;
+    classDef hpc fill:#96ce8a,stroke:#284322,stroke-width:2px,font-weight:bold;
+
+    class QuantumResource quantum;
+    class TraditionalHPC hpc;
+    class CloudHPC cloud;
 ```
 
 
@@ -123,13 +143,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-
     subgraph QuantumResource["Quantum Resource"]
         qc_gateway["QC Gateway"]
         qc_resouce["QC Resouce"]
 
         qc_gateway <-->|Real-time Control| qc_resouce
+        linkStyle 0  stroke:#ff0000,stroke-width:2px;
     end
+
 
     subgraph ClassicalCompute["Classical HPC Resource"]
         subgraph WorkflowNode["Workflow Node"]
@@ -143,33 +164,72 @@ flowchart LR
             results
         end
 
-        workflow_manager --> |task| resource_manager
-        resource_manager --> |queue| job
-        job --> |writes| results
-        results --> |retrieves| workflow_manager
-        workflow_manager --> |manages| xaas
-        xaas <--> |pool| worker
+        workflow_manager --> |task| resource_manager --> |queue| job
+        linkStyle 1  stroke:#00aa00,stroke-width:2px;
+        linkStyle 2  stroke:#00aa00,stroke-width:2px;
+
+        job --> |writes| results --> |retrieves| workflow_manager
+        linkStyle 3  stroke:#00aa00,stroke-width:2px;
+        linkStyle 4  stroke:#00aa00,stroke-width:2px;
+
+        workflow_manager --> |manages| xaas <--> |pool| worker
+        linkStyle 5  stroke:#ff0000,stroke-width:2px;
+        linkStyle 6  stroke:#ff0000,stroke-width:2px;
     end
+
 
     subgraph Border["Data Center Border"]
         dmz["Science DMZ"]
         firewall["Firewall"]
     end
 
-    
+    subgraph User["User's Locus of Control"]
+        facilityUser["User at DOE or Partner Facility"]
+        generalUser["User Outside of DOE or Partner Facility"]
+    end
+
+    facilityUser --> dmz --> WorkflowNode
+    linkStyle 7  stroke:#0000aa,stroke-width:2px;
+    linkStyle 8  stroke:#0000aa,stroke-width:2px;
+
+    generalUser --> firewall --> WorkflowNode
+    linkStyle 9  stroke:#0000aa,stroke-width:2px;
+    linkStyle 10 stroke:#0000aa,stroke-width:2px;
+
+    worker <--> | Sync API |qc_gateway
+    linkStyle 11 stroke:#ff0000,stroke-width:2px;
+
+    job <--> | Async API | qc_gateway
+    linkStyle 12 stroke:#00aa00,stroke-width:2px;
+
+    workflow_manager <--> |Monitor / Manage Resources | QuantumResource
+    linkStyle 13 stroke:#775500,stroke-width:2px;
+
+    IDMS["Identity Management and Security"]
+    IDMS --> Border
+
+    RMP["Resource Management and Policy"]
+    RMP --> WorkflowNode
 
 
-    %% linkStyle <index> stroke:<color>,stroke-width:<width>
-    linkStyle 0  stroke:#ff0000,stroke-width:2px;
-    linkStyle 1  stroke:#00aa00,stroke-width:2px;
-    linkStyle 2  stroke:#00aa00,stroke-width:2px;
-    linkStyle 3  stroke:#00aa00,stroke-width:2px;
-    linkStyle 4  stroke:#00aa00,stroke-width:2px;
-    %% linkStyle 5  stroke:#0000aa,stroke-width:2px;
-    %% linkStyle 6  stroke:#0000aa,stroke-width:2px;
-    %% linkStyle 7  stroke:#0000aa,stroke-width:2px;
-    %% linkStyle 8  stroke:#0000aa,stroke-width:2px;
-    %% linkStyle 9  stroke:#0000aa,stroke-width:2px;
+    classDef hpc fill:#caffd8,stroke:#284322,stroke-width:2px,font-weight:bold;
+    classDef hpcNode fill:#96ce8a,stroke:#284322,stroke-width:2px,font-weight:bold;
+    classDef cloud fill:#fefc92,stroke:#898848,stroke-width:2px,font-weight:regular;
+    classDef quantum fill:#b97aff,stroke:#6022a6,stroke-width:2px,font-weight:bold;
+
+    classDef dcBorder fill:#f0f9ff,stroke:#0077b6,stroke-width:2px,font-weight:bold;
+    classDef dcbElement fill:#afd7f2,stroke:#000000,stroke-width:2px,font-weight:regular;
+
+    class ClassicalCompute hpc;
+    class WorkflowNode hpcNode;
+    class ComputeNode hpcNode;
+    class QuantumResource quantum;
+    class Border dcBorder;
+    class dmz dcbElement;
+    class firewall dcbElement;
+    class User dcBorder;
+    class facilityUser dcbElement;
+    class generalUser cloud;
 ```
 
 ### Example Use Cases
