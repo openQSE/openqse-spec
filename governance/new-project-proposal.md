@@ -331,14 +331,17 @@ community needs and deployment experience.
 - Catalina Albornoz
 - Christian Heiter
 - Claire Marvinney
-- Coleman Collins
+- Coleman Collins (@ColemanCollins)
 - Daniel Chaves Claudino
 - Emre Sahin
 - Eric Mansfield
 - Esteban Ginez
 - Grace Johnson
+- Guen Prawiroatmodjo (@guenp)
 - Hiroshi Horii
+- Jiri Schindler (@jiri-ionq)
 - Jorge Echavarria
+- Josh Moles (@jmoles)
 - Justin Lietz
 - Katherine Klymko
 - Kevin Kissell
@@ -349,13 +352,13 @@ community needs and deployment experience.
 - Mikael Johansson
 - Miwako Tsuji
 - Neal Erickson
-- Patrick Deuley
+- Patrick Deuley (@mocha)
 - Peter Groszkowski
-- Rick Altherr
 - Ryan Hoffman
 - Ryan Landfield
 - Sebastian Stern
 - Smriti Bajaj
+- Spencer Churchill (@splch)
 - Thomas Naughton III
 - Tom Beck
 - Tyler Takety
