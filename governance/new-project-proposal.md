@@ -28,7 +28,7 @@ modification, addition or deletion.
 
 ##### 2.1.1 openqse-spec
 
-**Public Repository**
+**Private Repository**
 
 The `openqse-spec` repository contains the evolving openQSE specification.
 It serves as the primary location for architectural concepts, technical
