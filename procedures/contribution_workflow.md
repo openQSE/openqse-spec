@@ -36,10 +36,10 @@ Organizations gain voting eligibility by attending at least 50% of the meetings 
 Quorum is determined at the end of each meeting based on attendance. If sufficient quorum is not present, votes cannot be conducted and must be deferred to a future meeting.
 
 ### Voting Rules
-- Voting is conducted via an online form
-- Each institution receives one vote
-- A vote requires 60% "yes" votes to pass
-- Items are reviewed during the weekly meeting before voting
+- Votes are represented via PR reviews marked `Approved`
+  - Each institution may vote once
+  - Approval requires 60% `Approved` reviews to pass
+  - Items are reviewed during the weekly meeting before voting
 
 ## Suggested Improvement
 
