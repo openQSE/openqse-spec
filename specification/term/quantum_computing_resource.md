@@ -1,6 +1,6 @@
 # Quantum Computing Resource
 
-A **quantum resource** is a processing node that accepts a [quantum task](quantum_task.md), executes it, and returns the resultant qubit output after execution.
+A **quantum computing resource (QCR)** is a compute node within an HPC deployment that accepts a [quantum task](quantum_task.md), executes it, and returns the resultant output after execution.
 
 ---  
 
