@@ -93,6 +93,99 @@ planning to create a linkedin account:
 
 ---
 
+## Sub-Working Groups
+
+Sub-Working Groups (sub-WGs) are focused, community-driven bodies tasked with
+developing specification content for a particular software layer or technical
+area. They operate under the authority of the TSC and report their progress to
+the broader community.
+
+This model is inspired by the [MPI Forum](https://www.mpi-forum.org), which
+organizes its standardization work into topic-scoped working groups with named
+leads and open participation.
+
+---
+
+### Formation
+
+Any community member may propose a sub-WG by opening a GitHub issue in this
+repository describing:
+
+- The proposed name and technical scope
+- The initial leads (one or two named individuals)
+- The expected deliverable (e.g., a draft specification section, a set of terms,
+  a sequence diagram)
+
+The TSC will review the proposal at its next regular meeting. Formation requires
+a majority vote of the TSC.
+
+---
+
+### Leadership
+
+Each sub-WG is led by one or two **leads** who are responsible for:
+
+- Organizing and facilitating sub-WG meetings
+- Keeping notes and ensuring outputs are tracked in GitHub
+- Reporting progress to the TSC and the weekly community meeting as needed
+
+Leads are identified in the formation proposal and confirmed by the TSC. Any
+community member may volunteer to become a lead; changes to leadership require
+TSC notification. Active leads are tracked in the **wg-leads** GitHub team (see
+[Teams in the OpenQSE Organization](#teams-in-the-openqse-organization)).
+
+---
+
+### Membership
+
+Sub-WG participation is open to all community members. There are no formal
+membership requirements. Voting eligibility within a sub-WG follows the same
+rule as the main group: attendance at 50% or more of sub-WG meetings in the past
+two months.
+
+---
+
+### Operation
+
+Sub-WGs set their own meeting cadence and communication channels. Leads are
+expected to:
+
+- Maintain a publicly accessible record of meetings and decisions (e.g., notes
+  in a GitHub directory or wiki)
+- Follow the [OpenQSE Contribution
+  Workflow](../procedures/contribution_workflow.md) when submitting deliverables
+  for community review and vote
+
+Sub-WGs do not have independent authority to ratify specification content.
+Outputs must go through the standard contribution workflow (PR, discussion,
+vote) at the main community level.
+
+---
+
+### Lifecycle
+
+A sub-WG may be in one of three states:
+
+- **Active**: meeting regularly and producing work
+- **On Hold**: paused but available for future reactivation (inspired by MPI
+  Forum practice); leads notify the TSC when a sub-WG moves to this state
+- **Dissolved**: formally closed by a TSC majority vote, typically when the
+  scope is complete or the sub-WG has been inactive for more than six months
+  with no plan to resume
+
+A sub-WG transitions from Active to On Hold by notifying the TSC. Reactivation
+from On Hold requires only a notification to the TSC (no new vote needed).
+Dissolution is permanent and requires a TSC vote.
+
+---
+
+### Current Sub-Working Groups
+
+*No sub-working groups have been formed yet. This section will be updated as
+sub-WGs are established.*
+
+---
+
 ## Teams in the OpenQSE Organization
 
 ### Administrative Access to the GitHub Repository
@@ -108,11 +201,13 @@ generally published for operational security reasons.
 There are other teams within the OpenQSE GitHub organization that control
 access to various permissions on the repository. These teams include:
 
-- **tsc**: See above  
-- **openqse-releasers**: Can create a new release of OpenQSE  
-- **merge-to-develop**: Can merge an approved pull request to OpenQSE  
-- **triage**: Can triage pull requests and issues in the OpenQSE repository  
-- **maintainers**: Any user registered to be the maintainer for a package in OpenQSE  
+- **tsc**: See above
+- **openqse-releasers**: Can create a new release of OpenQSE
+- **merge-to-develop**: Can merge an approved pull request to OpenQSE
+- **triage**: Can triage pull requests and issues in the OpenQSE repository
+- **maintainers**: Any user registered to be the maintainer for a package in
+  OpenQSE
+- **wg-leads**: Leadership of an active sub-working group
 
 See the relevant teams in the OpenQSE GitHub repository for membership of
 these teams. Membership in these teams is controlled by the TSC.
