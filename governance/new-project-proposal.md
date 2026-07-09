@@ -28,7 +28,7 @@ modification, addition or deletion.
 
 ##### 2.1.1 openqse-spec
 
-**Private Repository**
+**Public Repository**
 
 The `openqse-spec` repository contains the evolving openQSE specification.
 It serves as the primary location for architectural concepts, technical
@@ -97,7 +97,7 @@ can be built.
 
 ##### 2.1.6 QFw (Quantum Framework Prototype)
 
-**Private Repository**
+**Public Repository**
 
 QFw is a prototype Quantum Framework built on top of DEFw. It demonstrates
 practical integration of quantum resources into HPC environments.
@@ -112,7 +112,25 @@ Key capabilities include:
 QFw represents the experimental platform validating openQSE architectural
 concepts in real hybrid deployments.
 
-##### 2.1.7 chemistry_example_aim2
+##### 2.1.7 qScheduler
+
+**Public Repository**
+
+The `qScheduler` repository defines the requirements and architectural
+concepts for a second-level quantum-aware scheduler.
+
+This scheduler operates below the traditional HPC resource manager and is
+intended to:
+
+* Manage quantum resource allocation
+* Coordinate access to quantum processing units (QPUs)
+* Handle queueing, arbitration, and policy enforcement
+* Support hybrid HPC–QC workflows
+
+The repository focuses on defining requirements, interfaces, and
+interaction models rather than providing a production implementation.
+
+##### 2.1.8 chemistry_example_aim2
 
 **Private Repository**
 
@@ -132,24 +150,6 @@ The repository provides a concrete example of:
 * HPC–QC co-scheduling and workflow orchestration
 
 It serves as a validation use case for the broader openQSE ecosystem.
-
-##### 2.1.8 qScheduler
-
-**Public Repository**
-
-The `qScheduler` repository defines the requirements and architectural
-concepts for a second-level quantum-aware scheduler.
-
-This scheduler operates below the traditional HPC resource manager and is
-intended to:
-
-* Manage quantum resource allocation
-* Coordinate access to quantum processing units (QPUs)
-* Handle queueing, arbitration, and policy enforcement
-* Support hybrid HPC–QC workflows
-
-The repository focuses on defining requirements, interfaces, and
-interaction models rather than providing a production implementation.
 
 ##### 2.1.9 qSchedSim
 
@@ -449,4 +449,3 @@ In addition, openQSE seeks HPSF support for:
 * Support for maintaining and scaling our **continuous integration (CI)
   infrastructure**, ensuring code quality, automated testing, and
   interoperability across the ecosystem.
-
